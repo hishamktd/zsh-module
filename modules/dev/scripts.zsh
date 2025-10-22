@@ -32,7 +32,7 @@ _dev_list_scripts() {
         if zmod_has_command jq; then
             jq -r '.scripts | to_entries[] | "  \(.key) - \(.value)"' package.json 2>/dev/null
         else
-            grep -A 20 '"scripts"' package.json | grep ':' | sed 's/.*"\([^"]*\)": *"\([^"]*\)".*/  \1 - \2/' | head -20
+            grep -A 50 '"scripts"' package.json | grep -E '^\s*"[^"]+"\s*:\s*"[^"]+"' | sed 's/.*"\([^"]*\)": *"\([^"]*\)".*/  \1 - \2/' | head -20
         fi
     fi
     
@@ -103,9 +103,9 @@ _dev_interactive_script_runner() {
             done < <(jq -r '.scripts | keys[]' package.json 2>/dev/null)
         else
             while IFS= read -r line; do
-                local script_name=$(echo "$line" | sed 's/.*"\([^"]*\)": *.*/\1/')
-                [[ -n "$script_name" && "$script_name" != "$line" ]] && scripts+=("$script_name")
-            done < <(grep -A 20 '"scripts"' package.json | grep ':')
+                local script_name=$(echo "$line" | sed 's/.*"\([^"]*\)": *"\([^"]*\)".*/\1/')
+                [[ -n "$script_name" ]] && scripts+=("$script_name")
+            done < <(grep -A 50 '"scripts"' package.json | grep -E '^\s*"[^"]+"\s*:\s*"[^"]+"')
         fi
     fi
     
@@ -273,7 +273,7 @@ _dev_preview_script() {
                 _dev_analyze_npm_script "$name" "$cmd"
             else
                 echo "📦 NPM Script: $name"
-                echo "Command: $(grep -A 20 '"scripts"' package.json | grep "\"$name\"" | sed 's/.*: *"\([^"]*\)".*/\1/')"
+                echo "Command: $(grep -A 50 '"scripts"' package.json | grep -E "^\s*\"$name\"\s*:\s*\"[^\"]+\"" | sed 's/.*: *"\([^"]*\)".*/\1/')"
             fi
             ;;
         "cargo")

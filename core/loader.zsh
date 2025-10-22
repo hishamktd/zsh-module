@@ -271,5 +271,8 @@ zmod_reload() {
     unsetopt ALIASES_TO_FUNCTIONS 2>/dev/null || true
     zmod_build_cache
     source "$ZSH_MODULE_CACHE"
+    # Custom configuration for cursor
+    echo -ne '\e[6 q'   # Blinking Bar
+    # fzf key bindings
     echo "✅ Modules reloaded"
 }
