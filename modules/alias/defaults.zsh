@@ -32,7 +32,7 @@ alias df='df -h'
 
 # Process management
 alias ps='ps aux'
-alias psg='ps aux | grep -v grep | grep -i -e VSZ -e'
+# Note: psg is provided as a function in the system module
 
 # Quick editing
 alias v='${EDITOR:-vim}'
@@ -56,7 +56,7 @@ alias meminfo='free -h'
 alias cpuinfo='lscpu'
 
 # Network helpers
-alias myip='curl -s ifconfig.me'
+# Note: myip is provided as a function in the system module
 alias localip='hostname -I | cut -d" " -f1'
 alias ports='netstat -tulanp'
 
@@ -77,7 +77,7 @@ alias reload='exec zsh'
 alias listening='lsof -P -i -n | grep LISTEN'
 
 # Quick server
-alias serve='python3 -m http.server 8000'
+# Note: serve is provided as a function in the dev module
 
 # JSON formatting
 alias json='python3 -m json.tool'
@@ -87,7 +87,7 @@ alias urlencode='python3 -c "import sys, urllib.parse as ul; print(ul.quote_plus
 alias urldecode='python3 -c "import sys, urllib.parse as ul; print(ul.unquote_plus(sys.argv[1]))"'
 
 # Git shortcuts (if not using git module)
-alias g='git'
+# Note: g is provided as a function in the git module
 alias ga='git add'
 alias gaa='git add .'
 alias gc='git commit'

@@ -3,6 +3,7 @@ temp
 tmp
 typescript
 config/ai/
+config/server/
 Feedback.md
 CLAUDE.md
 config/aliases.conf

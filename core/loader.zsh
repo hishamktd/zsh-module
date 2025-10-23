@@ -182,7 +182,7 @@ zmod_init() {
     fi
     
     # Clear problematic aliases before loading
-    unalias ls ll la l st g f grep cd 2>/dev/null || true
+    unalias ls ll la l lt st g f grep cd sw switch psg myip serve 2>/dev/null || true
     
     zmod_load_enabled
 }
@@ -269,6 +269,8 @@ zmod_reload() {
     echo "🔄 Reloading modules..."
     # Prevent alias to function conversion that causes parse errors
     unsetopt ALIASES_TO_FUNCTIONS 2>/dev/null || true
+    # Clear problematic aliases before reloading
+    unalias ls ll la l lt st g f grep cd sw switch psg myip serve 2>/dev/null || true
     zmod_build_cache
     source "$ZSH_MODULE_CACHE"
     # Custom configuration for cursor
